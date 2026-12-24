@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "managed-lab-ilspy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-24",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./wwwroot",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  },
+  "containers": [
+    {
+      "class_name": "ManagedLabBackend",
+      "scheduling_policy": "durable_object",
+      "max_instances": 1,
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BACKEND",
+        "class_name": "ManagedLabBackend"
+      }
+    ]
+  },
+  "exports": {
+    "ManagedLabBackend": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}
